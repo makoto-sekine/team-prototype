@@ -1,0 +1,233 @@
+/* SignIn Component Styles */
+
+.signin-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.signin-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  max-width: 480px;
+  width: 100%;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.signin-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 40px 30px;
+  text-align: center;
+}
+
+.signin-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+}
+
+.signin-subtitle {
+  font-size: 16px;
+  opacity: 0.9;
+  margin: 0;
+  font-weight: 400;
+}
+
+.signin-content {
+  padding: 40px 30px;
+}
+
+.signin-description {
+  margin-bottom: 30px;
+}
+
+.signin-description p {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.signin-description ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.signin-description li {
+  color: #555;
+  margin-bottom: 10px;
+  padding-left: 25px;
+  position: relative;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.signin-description li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.signin-button {
+  width: 100%;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.signin-button:hover {
+  border-color: #4285f4;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.15);
+  transform: translateY(-1px);
+}
+
+.signin-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(66, 133, 244, 0.2);
+}
+
+.signin-button-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.google-icon {
+  flex-shrink: 0;
+}
+
+.signin-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.privacy-notice {
+  color: #666;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+  .signin-container {
+    padding: 10px;
+  }
+
+  .signin-card {
+    max-width: 100%;
+  }
+
+  .signin-header {
+    padding: 30px 20px;
+  }
+
+  .signin-title {
+    font-size: 24px;
+  }
+
+  .signin-subtitle {
+    font-size: 14px;
+  }
+
+  .signin-content {
+    padding: 30px 20px;
+  }
+
+  .signin-button {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .signin-header {
+    padding: 25px 15px;
+  }
+
+  .signin-title {
+    font-size: 22px;
+  }
+
+  .signin-content {
+    padding: 25px 15px;
+  }
+
+  .signin-description p {
+    font-size: 15px;
+  }
+
+  .signin-description li {
+    font-size: 13px;
+  }
+}
+
+/* アクセシビリティ */
+@media (prefers-reduced-motion: reduce) {
+  .signin-card {
+    animation: none;
+  }
+
+  .signin-button {
+    transition: none;
+  }
+}
+
+/* ダークモード対応（将来の拡張用） */
+@media (prefers-color-scheme: dark) {
+  .signin-card {
+    background: #1a1a1a;
+    color: white;
+  }
+
+  .signin-description p {
+    color: #e0e0e0;
+  }
+
+  .signin-description li {
+    color: #ccc;
+  }
+
+  .signin-button {
+    background: #2a2a2a;
+    border-color: #444;
+    color: white;
+  }
+
+  .signin-button:hover {
+    border-color: #4285f4;
+    background: #333;
+  }
+
+  .privacy-notice {
+    color: #999;
+  }
+}

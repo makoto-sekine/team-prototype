@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // シナリオファイル: 認証済みユーザーは読み取り可能
+    match /scenarios/{allPaths=**} {
+      allow read: if request.auth != null;
+    }
+    
+    // アップロードファイル: 自分のファイルのみアクセス可能
+    match /uploads/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // 一時ファイル: 自分のファイルのみアクセス可能
+    match /temp/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

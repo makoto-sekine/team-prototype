@@ -1,0 +1,351 @@
+/* MessageBubble Component Styles */
+
+.message-bubble-container {
+  display: flex;
+  margin-bottom: 16px;
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-bubble-container.user {
+  justify-content: flex-end;
+}
+
+.message-bubble-container.ai {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 70%;
+  min-width: 100px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 12px 16px;
+  position: relative;
+  border: 1px solid #e0e0e0;
+}
+
+.message-bubble-container.user .message-bubble {
+  background: linear-gradient(135deg, #4285f4 0%, #3367d6 100%);
+  color: white;
+  border-color: #4285f4;
+}
+
+.message-bubble-container.ai .message-bubble {
+  background: #f8f9fa;
+  border-color: #e0e0e0;
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.sender-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-avatar {
+  width: 16px;
+  height: 16px;
+  background: #4285f4;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sender-name {
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.message-timestamp {
+  font-size: 10px;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+.message-content {
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.text-message {
+  font-size: 14px;
+}
+
+.download-link-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.download-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.download-content {
+  flex: 1;
+}
+
+.download-text {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(66, 133, 244, 0.1);
+  color: #4285f4;
+  border: 1px solid rgba(66, 133, 244, 0.3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.message-bubble-container.user .download-button {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.download-button:hover {
+  background: rgba(66, 133, 244, 0.2);
+  border-color: rgba(66, 133, 244, 0.5);
+  transform: translateY(-1px);
+}
+
+.message-bubble-container.user .download-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.download-button:active {
+  transform: translateY(0);
+}
+
+.message-status {
+  position: absolute;
+  bottom: -2px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: #4285f4;
+  border-radius: 50%;
+  color: white;
+  font-size: 8px;
+}
+
+/* 吹き出しの尻尾 */
+.message-bubble::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+}
+
+.message-bubble-container.user .message-bubble::before {
+  right: -11px;
+  border-left-color: #4285f4;
+  border-right: none;
+}
+
+.message-bubble-container.ai .message-bubble::before {
+  left: -11px;
+  border-right-color: #e0e0e0;
+  border-left: none;
+}
+
+/* 長いメッセージの対応 */
+.text-message {
+  white-space: pre-wrap;
+}
+
+/* リンクスタイル */
+.text-message a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.message-bubble-container.user .text-message a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* コードブロック風のスタイル */
+.text-message code {
+  background: rgba(0, 0, 0, 0.1);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+}
+
+.message-bubble-container.user .text-message code {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* タブレット対応 */
+@media (max-width: 1024px) {
+  .message-bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+  }
+
+  .text-message {
+    font-size: 13px;
+  }
+
+  .download-text {
+    font-size: 13px;
+  }
+}
+
+/* スマートフォン対応 */
+@media (max-width: 768px) {
+  .message-bubble-container {
+    margin-bottom: 12px;
+  }
+
+  .message-bubble {
+    max-width: 85%;
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+
+  .text-message {
+    font-size: 13px;
+  }
+
+  .message-header {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .sender-name {
+    font-size: 10px;
+  }
+
+  .message-timestamp {
+    font-size: 9px;
+  }
+
+  .download-link-message {
+    gap: 8px;
+  }
+
+  .download-icon {
+    font-size: 16px;
+  }
+
+  .download-text {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .download-button {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+
+/* より狭い画面 */
+@media (max-width: 480px) {
+  .message-bubble {
+    max-width: 90%;
+    padding: 6px 10px;
+  }
+
+  .text-message {
+    font-size: 12px;
+  }
+
+  .message-header {
+    margin-bottom: 4px;
+  }
+
+  .download-text {
+    font-size: 11px;
+  }
+
+  .download-button {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+}
+
+/* アクセシビリティ */
+@media (prefers-reduced-motion: reduce) {
+  .message-bubble-container {
+    animation: none;
+  }
+
+  .download-button:hover {
+    transform: none;
+  }
+
+  .download-button:active {
+    transform: none;
+  }
+}
+
+/* ダークモード対応（将来の拡張用） */
+@media (prefers-color-scheme: dark) {
+  .message-bubble {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #e0e0e0;
+  }
+
+  .message-bubble-container.ai .message-bubble {
+    background: #2a2a2a;
+  }
+
+  .text-message code {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .message-bubble::before {
+    border-right-color: #444;
+  }
+}
+
+/* フォーカス状態 */
+.download-button:focus-visible {
+  outline: 2px solid #4285f4;
+  outline-offset: 2px;
+}

@@ -1,0 +1,364 @@
+/* ChatArea Component Styles */
+
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #ffffff;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  scroll-behavior: smooth;
+}
+
+.messages-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+.welcome-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+}
+
+.welcome-content {
+  max-width: 400px;
+  padding: 40px;
+}
+
+.welcome-icon {
+  font-size: 64px;
+  margin-bottom: 24px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.welcome-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 16px 0;
+}
+
+.welcome-text {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.messages-end {
+  height: 1px;
+  width: 1px;
+}
+
+.scroll-to-bottom {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: #4285f4;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.scroll-to-bottom:hover {
+  background: #3367d6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(66, 133, 244, 0.4);
+}
+
+.scroll-to-bottom:active {
+  background: #2855b8;
+  transform: translateY(0);
+}
+
+.scroll-to-bottom:focus-visible {
+  outline: 2px solid #4285f4;
+  outline-offset: 2px;
+}
+
+/* タブレット対応 */
+@media (max-width: 1024px) {
+  .messages-container {
+    padding: 16px;
+  }
+
+  .welcome-content {
+    padding: 30px;
+  }
+
+  .welcome-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+  }
+
+  .welcome-title {
+    font-size: 20px;
+  }
+
+  .welcome-text {
+    font-size: 15px;
+  }
+
+  .scroll-to-bottom {
+    bottom: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* スマートフォン対応 */
+@media (max-width: 768px) {
+  .chat-area {
+    margin-left: 0; /* サイドバーがオーバーレイになるため */
+  }
+
+  .messages-container {
+    padding: 12px;
+  }
+
+  .welcome-content {
+    padding: 20px;
+  }
+
+  .welcome-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+
+  .welcome-title {
+    font-size: 18px;
+  }
+
+  .welcome-text {
+    font-size: 14px;
+  }
+
+  .scroll-to-bottom {
+    bottom: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* より狭い画面 */
+@media (max-width: 480px) {
+  .messages-container {
+    padding: 8px;
+  }
+
+  .welcome-content {
+    padding: 16px;
+    max-width: 320px;
+  }
+
+  .welcome-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .welcome-title {
+    font-size: 16px;
+  }
+
+  .welcome-text {
+    font-size: 13px;
+  }
+
+  .scroll-to-bottom {
+    bottom: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* アクセシビリティ */
+@media (prefers-reduced-motion: reduce) {
+  .welcome-icon {
+    animation: none;
+  }
+
+  .messages-container {
+    scroll-behavior: auto;
+  }
+
+  .scroll-to-bottom {
+    transition: none;
+  }
+
+  .scroll-to-bottom:hover {
+    transform: none;
+  }
+
+  .scroll-to-bottom:active {
+    transform: none;
+  }
+}
+
+/* ダークモード対応（将来の拡張用） */
+@media (prefers-color-scheme: dark) {
+  .chat-area {
+    background: #1a1a1a;
+  }
+
+  .messages-container::-webkit-scrollbar-track {
+    background: #2a2a2a;
+  }
+
+  .messages-container::-webkit-scrollbar-thumb {
+    background: #555;
+  }
+
+  .messages-container::-webkit-scrollbar-thumb:hover {
+    background: #666;
+  }
+
+  .welcome-title {
+    color: #e0e0e0;
+  }
+
+  .welcome-text {
+    color: #999;
+  }
+}
+
+/* フォーカス状態の調整 */
+.messages-container:focus-visible {
+  outline: 2px solid #4285f4;
+  outline-offset: -2px;
+}
+
+/* メッセージ間のスペーシング */
+.messages-container > *:not(:last-child) {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .messages-container > *:not(:last-child) {
+    margin-bottom: 12px;
+  }
+}
+
+/* Scenario info card */
+.scenario-card {
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.scenario-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scenario-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.scenario-badge {
+  font-size: 12px;
+  color: #fff;
+  border-radius: 12px;
+  padding: 2px 8px;
+}
+.scenario-badge.diff-beginner { background: #4caf50; }
+.scenario-badge.diff-intermediate { background: #ff9800; }
+.scenario-badge.diff-advanced { background: #f44336; }
+
+.scenario-description {
+  margin: 8px 0 12px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.scenario-section {
+  margin-bottom: 12px;
+}
+.scenario-section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  color: #444;
+}
+.scenario-list {
+  padding-left: 18px;
+  margin: 0;
+  color: #444;
+}
+.scenario-list li {
+  margin: 4px 0;
+}
+
+.scenario-actions {
+  margin-top: 12px;
+}
+.scenario-download {
+  display: inline-block;
+  background: #4285f4;
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.scenario-download:hover {
+  background: #3367d6;
+}
